@@ -1,0 +1,1 @@
+https://github.com/FHIR/auto-ig-builder/#after-the-build-is-complete-you-can
