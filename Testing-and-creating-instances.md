@@ -1,0 +1,1 @@
+https://build.fhir.org/ig/HL7/fhir-shorthand/reference.html#defining-instances
