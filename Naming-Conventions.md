@@ -1,12 +1,13 @@
 Below are the naming conventions of the project. These will be checked mechanically in the future.
 
+
 **1. Resource URLs**
 
-* **Domain**: All canonical URLs for artifacts in this IG use the base domain:\
-  urn://example.com/ph-core
+* **Domain**: All canonical URLs for artifacts in this IG use the base domain: `$BASE` = `urn://example.com/ph-core`
+
 * **Structure**: The artifact ID is appended to the domain.
 * **Format**:\
-  urn://example.com/ph-core/{artifact-id}
+  {$BASE}/{artifact-id}
 * **Examples**:
   * urn://example.com/ph-core/ph-core-allergyintolerance
   * urn://example.com/ph-core/ph-core-patient
