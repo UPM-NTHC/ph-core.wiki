@@ -1,38 +1,36 @@
-https://github.com/FHIR/auto-ig-builder/
+This Implementation Guide (IG) for `UP-Manila-SILab/ph-core` is automatically built and published using the **FHIR IG Auto-Builder**. This system continuously monitors the repository for updates and triggers a new build process upon detecting changes.
 
+For comprehensive details on the auto-builder's functionality and configuration, please refer to the official [FHIR/auto-ig-builder repository](https://github.com/FHIR/auto-ig-builder/).
 
-https://github.com/FHIR/auto-ig-builder/#after-the-build-is-complete-you-can
+The following sections outline how to access your rendered IG, find build logs, and manually trigger builds within this automated system.
 
+## Post-Build Information
 
-## After the build is complete, you can...
+### Accessing Your Rendered IG
 
-### Find your rendered IG automatically available at
+Your rendered Implementation Guide (IG) is available at:
 
-https://build.fhir.org/ig/:org/:repo/branches/:branch
+* Specific branch: `https://build.fhir.org/ig/UP-Manila-SILab/ph-core/branches/:branch`
+* Default branch: `https://build.fhir.org/ig/UP-Manila-SILab/ph-core/`
 
-(The default branch will also be available directly at https://build.fhir.org/ig/:org/:repo .)
+### Build Logs & Debugging
 
-### Find debugging info about the build
+Access build logs for debugging:
 
-For a build log, see:
-https://build.fhir.org/ig/:org/:repo/branches/:branch/build.log
+* Successful build (specific branch): `https://build.fhir.org/ig/UP-Manila-SILab/ph-core/branches/:branch/build.log`
+* Successful build (default branch): `https://build.fhir.org/ig/UP-Manila-SILab/ph-core/build.log`
+* Failed build: `https://build.fhir.org/ig/UP-Manila-SILab/ph-core/branches/:branch/failure/build.log`
 
-(Logs for the default branch will also be available directly at https://build.fhir.org/ig/:org/:repo/build.log .)
+### Manually Triggering a Build
 
-In case the build failed, the log will be available in https://build.fhir.org/ig/:org/:repo/branches/:branch/failure/build.log
+While pushing a new commit automatically triggers a build, you can manually re-trigger a build for an existing commit using these methods:
 
-#### If you want to manually trigger a build
-
-You can always push a new commit to your repo. But if you want to re-trigger a build for an existing commit, you have a couple of options.
-
-You can use the dashboard at https://fhir.github.io/auto-ig-builder.
-
-Or if you're using web hooks, you can navigate through the GitHub UI within your repo to "Settings > Webhooks > ig-commit-trigger", scroll down to "Recent Deliveries," click the top one, and click "Redeliver.
-
-Or if you want to trigger a build programatically, you can `POST` to the Webhook URL yourself, specifying a branch, org, and repo. For example with the `test-igs` org, `simple` repo, and `master` branch:
-
-```
-curl -X POST  "https://us-central1-fhir-org-starter-project.cloudfunctions.net/ig-commit-trigger" \
-  -H "Content-type: application/json" \
-  --data '{"ref": "refs/heads/master", "repository": {"full_name": "test-igs/simple"}}'
-```
+* **Dashboard:**
+    Use the IG builder dashboard: `https://fhir.github.io/auto-ig-builder`
+* **GitHub UI (Webhooks):**
+    1.  In your `UP-Manila-SILab/ph-core` repository, go to `Settings > Webhooks`.
+    2.  Click on the `ig-commit-trigger` webhook.
+    3.  Under "Recent Deliveries," select the desired delivery.
+    4.  Click "Redeliver."
+* **Programmatic Trigger (API):**
+    POST to the Webhook URL, specifying the branch. For example, to trigger the `master` branch for `UP
