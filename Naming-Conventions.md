@@ -1,3 +1,5 @@
+Below are the naming conventions of the project. These will be checked mechanically in the future.
+
 **1. Resource URLs**
 
 * **Domain**: All canonical URLs for artifacts in this IG use the base domain:\
