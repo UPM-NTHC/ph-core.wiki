@@ -1,5 +1,5 @@
 
-# 🔀 Merge Policy
+# 🔀 Pull Request Policy
 
 ## 1. ✅ Only Merge When the Build is Clean
 **Policy:** Merges are only allowed if the build passes all automated checks (CI/CD pipelines, tests, linters, etc.).
@@ -26,3 +26,10 @@
 **Policy:** Always delete the feature branch after a successful merge.
 
 **Reason:** This prevents clutter in the repository, reduces confusion, and encourages the use of fresh branches for new work. It also signals that the work is complete and integrated.
+
+---
+
+## 5. ✅ Mark All Files as Reviewed in GitHub UI
+**Policy:** Ensure that all files in the pull request are marked as reviewed in the GitHub user interface.
+
+**Reason:** Marking files as reviewed ensures that every change has been examined and approved by the reviewers. It helps maintain code quality and accountability.
