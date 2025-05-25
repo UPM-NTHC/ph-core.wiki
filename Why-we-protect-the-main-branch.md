@@ -1,7 +1,3 @@
-
-
-![image](https://github.com/user-attachments/assets/a65c2849-3080-49b5-99fc-29fbeca7e6f2)
-
 [Branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule#about-branch-protection-rules) on the main branch are essential for maintaining the integrity, stability, and security of a codebase—especially in collaborative development environments. Here are the key reasons why we use them:
 
 ---
