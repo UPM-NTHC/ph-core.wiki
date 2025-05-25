@@ -15,7 +15,9 @@
 ---
 
 ## 3. 🔄 Preferred Merge Method: Rebase and Merge
-**Policy:** Use [**Rebase and Merge**](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github) as the default strategy. The final commit message should serve as a clear summary of the feature or fix. This is selected using a button that tells you to execute the merge. The *way* this is done, is configured by using a drop down *on the button*. The last option is `Rebase and Merge`.
+**Policy:** Use [**Rebase and Merge**](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github) as the default strategy. The final commit message should serve as a clear summary of the feature or fix.
+
+The `Rebase and Merge` option is selected using a button in the Pull Reuest dialogue that tells the Github system to execute the merge for that pull request. The *strategy* is configured by using a drop down *on the button*. The last option is `Rebase and Merge`.
 
 **Reason:** Rebasing creates a linear and clean commit history, making it easier to follow changes. It avoids unnecessary merge commits and keeps the main branch tidy.
 
