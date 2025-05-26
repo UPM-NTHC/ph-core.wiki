@@ -11,4 +11,4 @@ There are often questions that concern what an IG `base` is in difference to an 
 
 If the information was organized like this, other PH IGs could reuse identifiers for PH circumstances in general (addresses, banking), without being affected by changes in the core medical area.
 
-For example, if you are building an IG to manage delivery and service of your Diabetes sensors, you may not need the medical detail, you just want a Philipine address and payment information, and maybe a national ID for delivery confirmation. However, if core includes the base, you need to update every time something changes in the medical jurisdiction field, even if it does not matter to your project.
+For example, if you are building an IG to manage delivery and service of your diabetes sensors, you may not need the medical detail, you just want a Philipine address and payment information, and maybe a national ID for delivery confirmation. However, if core includes the base, you need to update every time something changes in the medical jurisdiction field, even if it does not matter to your project.
