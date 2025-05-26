@@ -1,5 +1,8 @@
 # 🔀 Pull Request Policy
 
+This policy describes how to proceed when you are going to approve a pull request. Our pull requests all 
+[require review to be approved](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews).
+
 ## 1. ✅ Only Merge When the Build is Clean
 **Policy:** Merges are only allowed if the build passes all automated checks (CI/CD pipelines, tests, linters, etc.).
 
