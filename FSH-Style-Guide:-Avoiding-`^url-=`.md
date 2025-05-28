@@ -11,3 +11,44 @@ If your project’s base URL changes (e.g., moving from a test to a production e
 ### 3. Breaks Convention and Tooling Expectations
 FHIR tooling and implementation guides often assume that the `url` follows the pattern:
 
+The **base URL** for FHIR artifacts in FSH is defined in the `sushi-config.yaml` file, which is required by SUSHI (the tool that compiles FSH into FHIR JSON).
+
+### Here's how it's defined:
+
+```yaml
+canonical: http://example.org/fhir
+```
+
+This `canonical` value becomes the base URL for all your profiles, extensions, value sets, etc. When you define an extension with an `Id`, the full URL is automatically constructed as:
+
+```
+<canonical>/StructureDefinition/<Id>
+```
+
+### Example `sushi-config.yaml`:
+
+```yaml
+canonical: http://example.org/fhir
+name: ExampleProject
+status: active
+version: 1.0.0
+fhirVersion: 4.0.1
+```
+
+If you define an extension in FSH like this:
+
+```fsh
+Extension: patient-birthPlace
+Id: patient-birthPlace
+Title: "Patient Birth Place"
+Description: "The place where the patient was born."
+* valueAddress
+```
+
+Then the resulting URL will be:
+
+```
+http://example.org/fhir/StructureDefinition/patient-birthPlace
+```
+
+Would you like help creating or editing a `sushi-config.yaml` file for your project?
