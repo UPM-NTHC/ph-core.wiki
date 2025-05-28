@@ -13,6 +13,54 @@ FHIR tooling and implementation guides often assume that the `url` follows the p
 
 The **base URL** for FHIR artifacts in FSH is defined in the `sushi-config.yaml` file, which is required by SUSHI (the tool that compiles FSH into FHIR JSON).
 
+In FHIR Shorthand (FSH), when defining an extension, the **URL** of the extension is typically constructed by combining a **base URL** (usually representing the organization or project) with a **unique identifier** for the extension.
+
+### Here's how the URL is generally formed:
+
+```
+<base URL>/<identifier>
+```
+
+### Example:
+
+If your base URL is:
+
+```
+http://example.org/fhir/StructureDefinition
+```
+
+And your extension identifier is:
+
+```
+patient-birthPlace
+```
+
+Then the full URL of the extension becomes:
+
+```
+http://example.org/fhir/StructureDefinition/patient-birthPlace
+```
+
+### In FSH:
+
+You might define it like this:
+
+```fsh
+Extension: patient-birthPlace
+Id: patient-birthPlace
+Title: "Patient Birth Place"
+Description: "The place where the patient was born."
+* valueAddress MS
+```
+
+When this is compiled using **SUSHI**, the resulting StructureDefinition will have a `url` field like:
+
+```json
+"url": "http://example.org/fhir/StructureDefinition/patient-birthPlace"
+```
+
+> 🔧 **Note**: You can customize the base URL in your `sushi-config.yaml` file under the `canonical` property.
+
 ### Here's how it's defined:
 
 ```yaml
