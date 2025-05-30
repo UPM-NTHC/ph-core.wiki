@@ -1,5 +1,3 @@
-Okay, let's explore an example use case for the `NamingSystem` resource in FHIR.
-
 **Use Case: Managing and Resolving Various Identifiers for a National Patient Identifier System**
 
 **Scenario:**
