@@ -1,3 +1,5 @@
+https://confluence.hl7.org/spaces/FHIR/pages/35718826/Guide+to+Designing+Resources
+
 # 🔹 1. **Clarity and Audience Awareness**
 - Write descriptions with your primary audience in mind—typically implementers, developers, and domain experts.
 - Use clear, concise language and avoid unnecessary jargon.
