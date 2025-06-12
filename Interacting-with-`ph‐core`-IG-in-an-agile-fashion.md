@@ -30,7 +30,6 @@ This scenario is common when IGs like NHDR and Immunisation rely on `ph-core`. I
     status: active
     dependencies:
       hl7.fhir.au.ph.core: # This is the package ID of ph-core
-        uri: http://build.fhir.org/ig/HL7/fhir-core/
         version: current # Use 'current' to depend on the latest build
     ```
 
@@ -70,15 +69,8 @@ This mode is invaluable for scenarios like removing duplication between NHDR and
     status: active
     dependencies:
       hl7.fhir.au.ph.core: # This is the package ID of ph-core
-        uri: file:///path/to/your/local/ph-core-ig # Absolute path to your local ph-core IG directory
         version: dev # Use 'dev' to depend on your local build
     ```
-
-    **Important Considerations for `uri`:**
-
-      * The `uri` should point to the root directory of your local `ph-core` IG.
-      * Use an absolute path.
-      * For Windows, ensure you use forward slashes (e.g., `file:///C:/Users/YourUser/fhir/ph-core-ig`).
 
 4.  **Run Sushi and IG Publisher for the dependent IG:** Now, when you run Sushi and the IG Publisher for your dependent IG, it will look for and utilize your locally built `ph-core` package.
 
