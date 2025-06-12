@@ -37,7 +37,7 @@ This scenario is common when IGs like NHDR and Immunisation rely on `ph-core`. I
 3.  **Run Sushi and IG Publisher:** When you run Sushi and the IG Publisher for your dependent IG, the toolchain will fetch the `current` build of `ph-core` from `build.fhir.org` and resolve dependencies against it.
 
     ```bash
-    sushi
+    sushi .
     # followed by IG Publisher commands
     ```
 
@@ -58,7 +58,7 @@ This mode is invaluable for scenarios like removing duplication between NHDR and
 
     ```bash
     cd /path/to/your/local/ph-core-ig
-    sushi
+    sushi .
     ```
 
 3.  **Configure your dependent IG's `sushi-config.yaml`:** In the `sushi-config.yaml` of your dependent IG, you'll specify the `ph-core` dependency with the `dev` version identifier.
@@ -84,7 +84,7 @@ This mode is invaluable for scenarios like removing duplication between NHDR and
 
     ```bash
     cd /path/to/your/local/nhdr-ig
-    sushi
+    sushi .
     # followed by IG Publisher commands
     ```
 
