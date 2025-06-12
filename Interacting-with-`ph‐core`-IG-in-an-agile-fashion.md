@@ -29,7 +29,7 @@ This scenario is common when IGs like NHDR and Immunisation rely on `ph-core`. I
     name: YourIG
     status: active
     dependencies:
-      hl7.fhir.au.ph.core: # This is the package ID of ph-core
+      example.fhir.ph.core: # This is the package ID of ph-core
         version: current # Use 'current' to depend on the latest build
     ```
 
@@ -68,7 +68,7 @@ This mode is invaluable for scenarios like removing duplication between NHDR and
     name: YourIG
     status: active
     dependencies:
-      hl7.fhir.au.ph.core: # This is the package ID of ph-core
+      example.fhir.ph.core: # This is the package ID of ph-core
         version: dev # Use 'dev' to depend on your local build
     ```
 
