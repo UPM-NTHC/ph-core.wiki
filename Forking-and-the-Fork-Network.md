@@ -16,6 +16,19 @@ The **fork network** refers to the entire tree of repositories that originate fr
 - All **forks** of that repository.
 - Any forks of those forks, recursively.
 
+```mermaid
+
+graph TD
+    Upstream["Upstream Repository"]
+    UserA["UserA's Fork"]
+    UserB["UserB's Fork"]
+    UserC["UserC's Fork of UserB"]
+
+    Upstream -->|Fork| UserA
+    Upstream -->|Fork| UserB
+    UserB -->|Fork of Fork| UserC
+```
+
 GitHub tracks this network and allows users to:
 - View the **network graph** to see how forks relate.
 - Sync forks with upstream repositories.
@@ -54,19 +67,7 @@ GitHub distinguishes between **friendly forks** and **divergent forks**:
 
 Here are the official GitHub resources that explain these concepts in detail:
 
-- [[Unboxing Fork Improvements – GitHub Blog](https://github.blog/developer-skills/github/unboxing-fork-improvements-and-unwrapping-fork-docs/)](https://github.blog/developer-skills/github/unboxing-fork-improvements-and-unwrapping-fork-docs/) [[1]](https://github.blog/developer-skills/github/unboxing-fork-improvements-and-unwrapping-fork-docs/)(https://github.blog/developer-skills/github/unboxing-fork-improvements-and-unwrapping-fork-docs/)
-- [[Friendly Forks 101 – GitHub Blog](https://github.blog/developer-skills/github/the-friend-zone-friendly-forks-101/)](https://github.blog/developer-skills/github/the-friend-zone-friendly-forks-101/) [[2]](https://github.blog/developer-skills/github/the-friend-zone-friendly-forks-101/)(https://github.blog/developer-skills/github/the-friend-zone-friendly-forks-101/)
-- [[Strategies for Friendly Fork Management – GitHub Blog](https://github.blog/developer-skills/github/friend-zone-strategies-friendly-fork-management/)](https://github.blog/developer-skills/github/friend-zone-strategies-friendly-fork-management/) [[3]](https://github.blog/developer-skills/github/friend-zone-strategies-friendly-fork-management/)(https://github.blog/developer-skills/github/friend-zone-strategies-friendly-fork-management/)
+- [Unboxing Fork Improvements – GitHub Blog](https://github.blog/developer-skills/github/unboxing-fork-improvements-and-unwrapping-fork-docs/)
+- [Friendly Forks 101 – GitHub Blog](https://github.blog/developer-skills/github/the-friend-zone-friendly-forks-101/)
+- [Strategies for Friendly Fork Management – GitHub Blog](https://github.blog/developer-skills/github/friend-zone-strategies-friendly-fork-management/)
 
-```mermaid
-
-graph TD
-    Upstream["Upstream Repository"]
-    UserA["UserA's Fork"]
-    UserB["UserB's Fork"]
-    UserC["UserC's Fork of UserB"]
-
-    Upstream -->|Fork| UserA
-    Upstream -->|Fork| UserB
-    UserB -->|Fork of Fork| UserC
-```
