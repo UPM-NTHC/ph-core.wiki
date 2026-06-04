@@ -1,4 +1,4 @@
-> ℹ️ For concepts, the Philippine NamingSystem registry, and the Patient identity use case, see [[An example use case for the `NamingSystem` resource]]. This page retains the original object diagrams and worked examples below.
+> ℹ️ For concepts, the Philippine NamingSystem registry, and the Patient identity use case, see [[NamingSystem in PH Core]]. This page retains the original object diagrams and worked examples below.
 
 ---
 
