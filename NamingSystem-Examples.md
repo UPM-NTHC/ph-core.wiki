@@ -1,4 +1,4 @@
-> ℹ️ For concepts, the Philippine NamingSystem registry, and the Patient identity use case, see [[NamingSystem in PH Core]]. This page has the class and object diagrams.
+> ℹ️ For concepts, the Philippine NamingSystem registry, and the Patient identity use case, see [[NamingSystem in PH Core]]. This page has the diagrams.
 
 ---
 
@@ -8,24 +8,9 @@
 
 ## Overview
 
-FHIR relies heavily on **globally unique system identifiers (URIs)** to distinguish:
+FHIR relies heavily on **globally unique system identifiers (URIs)** to distinguish business identifiers (e.g. MRN, PhilHealth PIN, PhilSys ID) from terminology systems (e.g. SNOMED CT, LOINC). A URI alone is **not self-describing** — the `NamingSystem` resource is the governed metadata layer that says what a URI actually means.
 
-* business identifiers (e.g. MRN, PhilHealth PIN, PhilSys ID)
-* terminology systems (e.g. SNOMED CT, LOINC)
-
-However, a URI alone is **not self-describing**.
-
-The `NamingSystem` resource provides a **governed metadata layer** that explains:
-
-* what a system represents
-* which identifiers (URI, OID, etc.) are equivalent
-* which identifier is preferred or authoritative
-
----
-
-## Conceptual model
-
-At runtime, `Identifier.system` and `Coding.system` carry a URI. At governance time, `NamingSystem` describes that URI and its equivalents. The critical join is:
+The critical join between any FHIR instance and the NamingSystem registry:
 
 ```
 Identifier.system == NamingSystem.uniqueId.value
@@ -33,120 +18,154 @@ Identifier.system == NamingSystem.uniqueId.value
 
 ---
 
-## Class diagram
+## Example: Terminology system (SNOMED CT)
 
 ```mermaid
-classDiagram
-    class Identifier {
-        +URI system
-        +string value
-        +CodeableConcept type
-    }
+flowchart LR
+    A["Coding
+    system = http://snomed.info/sct
+    code = 22298006"]
 
-    class NamingSystem {
-        +string name
-        +code status
-        +code kind
-        +string publisher
-        +string description
-        +dateTime date
-    }
+    B[NamingSystem: SNOMED CT]
 
-    class NamingSystemUniqueId {
-        +code type
-        +string value
-        +boolean preferred
-        +Period period
-        +string comment
-    }
+    C["URI:
+    http://snomed.info/sct"]
 
-    Identifier ..> NamingSystemUniqueId : system == value
-    NamingSystem "1" *-- "1..*" NamingSystemUniqueId : uniqueId
-```
-
-`NamingSystemUniqueId.type` values: `uri` | `oid` | `other`
-
----
-
-## Object diagram: PhilHealth PIN example
-
-This shows how a Patient identifier in a FHIR instance links to its governing `NamingSystem` entry.
-
-```mermaid
-classDiagram
-    class `Patient.identifier` {
-        type.code = NH
-        system = "http://philhealth.gov.ph/fhir/Identifier/philhealth-id"
-        value = "12-345678901-2"
-    }
-
-    class PhilHealthIDNS {
-        resourceType = NamingSystem
-        name = "PhilHealthID"
-        kind = identifier
-        status = draft
-        publisher = "PhilHealth"
-        jurisdiction = PH
-    }
-
-    class UniqueId_URI {
-        type = uri
-        value = "http://philhealth.gov.ph/fhir/Identifier/philhealth-id"
-        preferred = true
-    }
-
-    `Patient.identifier` ..> UniqueId_URI : system == value
-    PhilHealthIDNS *-- UniqueId_URI : uniqueId
+    A --> B
+    B --> C
 ```
 
 ---
 
-## Object diagram: Layered identifiers (Patient CR scenario)
-
-A single Patient can carry multiple identifiers from different agencies simultaneously — all valid under the open-sliced `PHCorePatient` profile.
+## Example: PhilHealth Identification Number (PIN)
 
 ```mermaid
-classDiagram
-    class `Patient (FHIR instance)` {
-        identifier[0].system = philsys-id
-        identifier[0].value = 1234-5678-9101-1213
-        identifier[1].system = philhealth-id
-        identifier[1].value = 12-345678901-2
-        identifier[2].system = hospital-mrn
-        identifier[2].value = MRN-00001
-    }
+flowchart LR
+    A["Patient.identifier
+    system = http://philhealth.gov.ph/fhir/Identifier/philhealth-id
+    value = 12-345678901-2"]
 
-    class PhilSysIDNS {
-        name = PhilSysID
-        publisher = PSA
-        uniqueId.type = uri
-        uniqueId.value = "http://philsys.gov.ph/fhir/Identifier/philsys-id"
-    }
+    B["NamingSystem: PhilHealthID
+    publisher = PhilHealth
+    kind = identifier"]
 
-    class PhilHealthIDNS {
-        name = PhilHealthID
-        publisher = PhilHealth
-        uniqueId.type = uri
-        uniqueId.value = "http://philhealth.gov.ph/fhir/Identifier/philhealth-id"
-    }
+    C["URI:
+    http://philhealth.gov.ph/fhir/Identifier/philhealth-id"]
 
-    class HospitalMRN_NS {
-        name = HospitalMRN
-        publisher = Facility
-        uniqueId.type = uri
-        uniqueId.value = "http://example-hospital.ph/fhir/Identifier/mrn"
-        <<open slice — no NamingSystem required>>
-    }
-
-    `Patient (FHIR instance)` ..> PhilSysIDNS : identifier[0].system
-    `Patient (FHIR instance)` ..> PhilHealthIDNS : identifier[1].system
-    `Patient (FHIR instance)` ..> HospitalMRN_NS : identifier[2].system
+    A --> B
+    B --> C
 ```
-
-The third identifier has no PH Core NamingSystem entry — it is still valid because `PHCorePatient` uses open slicing. Adding a NamingSystem entry for it later is a non-breaking improvement.
 
 ---
 
-## Why not embed diagrams as base64 PNGs?
+## Example: PhilSys Identification Number
 
-GitHub wiki strips `data:` URIs for security. Images must either be hosted files in the wiki repo or Mermaid diagrams (natively supported). Mermaid is preferred — it stays in sync with the model and is diffable.
+```mermaid
+flowchart LR
+    A["Patient.identifier
+    system = http://philsys.gov.ph/fhir/Identifier/philsys-id
+    value = 1234-5678-9101-1213"]
+
+    B["NamingSystem: PhilSysID
+    publisher = PSA
+    kind = identifier"]
+
+    C["URI:
+    http://philsys.gov.ph/fhir/Identifier/philsys-id"]
+
+    A --> B
+    B --> C
+```
+
+---
+
+## Example: Layered identifiers in a Patient Client Registry
+
+A single Patient resource can carry identifiers from multiple agencies simultaneously. All are valid under the open-sliced `PHCorePatient` profile.
+
+```mermaid
+flowchart LR
+    P["Patient
+    (FHIR instance)"]
+
+    P -->|identifier&#91;0&#93;| A["Patient.identifier
+    system = .../philsys-id
+    value = 1234-5678-9101-1213"]
+
+    P -->|identifier&#91;1&#93;| B["Patient.identifier
+    system = .../philhealth-id
+    value = 12-345678901-2"]
+
+    P -->|identifier&#91;2&#93;| C["Patient.identifier
+    system = .../hospital-mrn
+    value = MRN-00001"]
+
+    A --> NS1["NamingSystem: PhilSysID
+    publisher = PSA"]
+
+    B --> NS2["NamingSystem: PhilHealthID
+    publisher = PhilHealth"]
+
+    C --> NS3["open slice
+    no NamingSystem required
+    (can be added later)"]
+```
+
+---
+
+## Example: Multiple unique identifiers for the same system (URI + OID)
+
+A `NamingSystem` can record multiple representations of the same identifier system — useful for legacy integration and HL7 v2 ↔ FHIR transformation.
+
+```mermaid
+flowchart LR
+    A["Patient Identifier
+    system = http://hospital.example.org/mrn
+    value = 123456"]
+
+    B[NamingSystem: Hospital MRN]
+
+    C["URI:
+    http://hospital.example.org/mrn"]
+
+    D["OID:
+    1.2.36.146.595.217.0.1"]
+
+    A --> B
+    B --> C
+    B --> D
+```
+
+---
+
+## Conceptual model
+
+```mermaid
+classDiagram
+
+class Identifier {
+  system : uri
+  value : string
+}
+
+class Coding {
+  system : uri
+  code : string
+}
+
+class NamingSystem {
+  url : uri
+  name : string
+  kind : code
+}
+
+class NamingSystemUniqueId {
+  type : code
+  value : string
+  preferred : boolean
+}
+
+Identifier --> NamingSystem : resolves system
+Coding --> NamingSystem : resolves system
+NamingSystem --> NamingSystemUniqueId
+```
