@@ -143,29 +143,72 @@ flowchart LR
 ```mermaid
 classDiagram
 
+%% Core FHIR pattern
 class Identifier {
   system : uri
   value : string
+  use : code
+  type : CodeableConcept
 }
 
 class Coding {
   system : uri
   code : string
+  display : string
 }
 
+class CodeableConcept {
+  text : string
+}
+
+CodeableConcept "1" --> "*" Coding
+
+%% NamingSystem
 class NamingSystem {
   url : uri
   name : string
+  status : code
   kind : code
+  date : dateTime
+  publisher : string
 }
 
 class NamingSystemUniqueId {
   type : code
   value : string
   preferred : boolean
+  authoritative : boolean
+  period : Period
 }
 
-Identifier --> NamingSystem : resolves system
-Coding --> NamingSystem : resolves system
-NamingSystem --> NamingSystemUniqueId
+class Period {
+  start : dateTime
+  end : dateTime
+}
+
+NamingSystem "1" --> "*" NamingSystemUniqueId
+
+%% Terminology resources
+class CodeSystem {
+  url : uri
+  name : string
+  status : code
+}
+
+class ValueSet {
+  url : uri
+  name : string
+}
+
+class ConceptMap {
+  url : uri
+  name : string
+}
+
+%% Relationships
+Identifier --> NamingSystem : system resolves to
+Coding --> NamingSystem : system resolves to
+CodeSystem --> NamingSystem : identified by
+ValueSet --> CodeSystem : uses codes from
+ConceptMap --> CodeSystem : maps between
 ```
