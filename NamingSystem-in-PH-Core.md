@@ -82,8 +82,8 @@ Identifier.system == NamingSystem.uniqueId.value
 
 The `PHCorePatient` profile uses **open slicing** for `Patient.identifier`:
 
-```
-* identifier ^slicing.rules = #open   // ← any additional identifier system is allowed
+```fsh
+* identifier ^slicing.rules = #open   // any additional identifier system is allowed
 * identifier contains
     PHCorePhilHealthID 0..* MS and    // named slice — optional
     PHCorePhilSysID    0..* MS        // named slice — optional
@@ -167,23 +167,28 @@ The third identifier (MRN) is a local open-slice identifier. It is perfectly val
 
 ## Technical model
 
-The runtime / governance split:
+The runtime / governance split — see [NamingSystem Examples](NamingSystem-Examples) for the full class diagram and worked object diagrams.
 
-```
-[Runtime — FHIR instance]
-  Patient.identifier.system  ──────────────────────────────────────┐
-  Patient.identifier.value                                          │  join on value
-                                                                    ↓
-[Governance — PH Core IG]
-  NamingSystem.uniqueId.value  (e.g. http://philsys.gov.ph/…)
-  NamingSystem.name
-  NamingSystem.publisher
-  NamingSystem.uniqueId.type   (uri | oid | other)
-  NamingSystem.uniqueId.preferred
-  NamingSystem.uniqueId.period
-```
+```mermaid
+flowchart LR
+    A["FHIR instance (runtime)
+    Patient.identifier.system
+    Patient.identifier.value"]
 
-For class diagrams and object diagram walkthroughs, see [NamingSystem Examples](NamingSystem-Examples).
+    B["NamingSystem (governance)
+    name
+    publisher
+    kind"]
+
+    C["NamingSystemUniqueId
+    type: uri | oid | other
+    value
+    preferred
+    period"]
+
+    A -->|system == value| C
+    B -->|1..*| C
+```
 
 ---
 
